@@ -22,6 +22,7 @@ export const SERVICES = [
  ['fa-bolt','Electrical Engineers','Qualified engineers for installation, maintenance and projects.'],
  ['fa-wrench','Mechanical Engineers','Engineers for maintenance, production and mechanical projects.'],
  ['fa-laptop-code','IT and Technical Staffing','Developers, testers, support engineers and technical professionals.'],
+ ['fa-computer','Technology & IT Services','End-to-end hardware solutions, software implementation, and IT infrastructure support.'],
  ['fa-file-signature','Contract Staffing','Flexible, fixed-term teams for project and seasonal demand.'],
  ['fa-user-check','Permanent Recruitment','End-to-end hiring support for long-term positions.'],
  ['fa-warehouse','Warehouse and Logistics Manpower','Pickers, packers, loaders and inventory staff.'],

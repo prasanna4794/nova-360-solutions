@@ -40,7 +40,7 @@ export default function Openings() {
     {!jobs.length && !error && <p className="muted text-center">{configured ? 'There are no current openings. Please check back soon.' : 'Current openings will appear here once the job portal is configured.'}</p>}
     {!!jobs.length && <>
     <div className="opening-track" ref={trackRef} role="region" aria-label="Current job openings" tabIndex="0">{jobs.map(job => <article className="opening-card" key={job.id}>
-      {job.image_url && <img className="opening-image" src={job.image_url} alt={`${job.title} opportunity`} loading="lazy" />}
+      {job.image_url && <img className="opening-image" src={job.image_url} alt={`${job.title} opportunity`} loading="lazy" onError={event=>{event.currentTarget.hidden=true;}} />}
       <span className="opening-industry">{job.industry}</span><p className="muted mt-2 mb-1">Hiring partner: {job.hiring_partner}</p><h3>{job.title}</h3>
       <div className="opening-salary">{job.salary_text || (job.salary_min || job.salary_max ? `₹${Number(job.salary_min || 0).toLocaleString('en-IN')} – ₹${Number(job.salary_max || 0).toLocaleString('en-IN')}` : 'Salary discussed with employer')}</div>
       {job.salary_note && <p className="muted small">{job.salary_note}</p>}

@@ -58,3 +58,35 @@ export async function db(table, { method = 'GET', query = '', body, prefer = 're
   if (!response.ok) throw new Error(data?.message || data?.details || data?.hint || 'Could not save or load data.');
   return data;
 }
+
+export async function uploadResume(file) {
+  const token = await currentToken();
+  const session = getSession();
+  const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100);
+  const path = `${session.user.id}/${crypto.randomUUID()}-${safeName}`;
+  const response = await fetch(`${URL}/storage/v1/object/resumes/${path}`, { method:'POST', headers:{ apikey:KEY, Authorization:`Bearer ${token}`, 'Content-Type':file.type || 'application/octet-stream', 'x-upsert':'false' }, body:file });
+  if (!response.ok) { const data=await response.json().catch(()=>({})); throw new Error(data.message || data.error || 'Resume upload failed.'); }
+  return path;
+}
+export async function resumeLink(path) {
+  if (!path) return '';
+  const token = await currentToken();
+  const response = await fetch(`${URL}/storage/v1/object/sign/resumes/${path}`, { method:'POST', headers:{ apikey:KEY, Authorization:`Bearer ${token}`, 'Content-Type':'application/json' }, body:JSON.stringify({ expiresIn:3600 }) });
+  if (!response.ok) throw new Error('Could not open the resume.');
+  const data=await response.json(); return `${URL}/storage/v1${data.signedURL}`;
+}
+export async function deleteResume(path) {
+  if (!path) return;
+  const token=await currentToken();
+  const response=await fetch(`${URL}/storage/v1/object/resumes/${path}`, { method:'DELETE', headers:{ apikey:KEY, Authorization:`Bearer ${token}` } });
+  if (!response.ok) throw new Error('Could not remove the attached resume.');
+}
+
+export async function uploadJobImage(file) {
+  const token=await currentToken();
+  const ext=(file.name.split('.').pop() || 'img').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);
+  const path=`${crypto.randomUUID()}.${ext}`;
+  const response=await fetch(`${URL}/storage/v1/object/job-images/${path}`, { method:'POST', headers:{ apikey:KEY, Authorization:`Bearer ${token}`, 'Content-Type':file.type, 'x-upsert':'false' }, body:file });
+  if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.message || data.error || 'Image upload failed.');}
+  return `${URL}/storage/v1/object/public/job-images/${path}`;
+}

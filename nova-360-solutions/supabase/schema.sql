@@ -39,10 +39,12 @@ create table if not exists public.employee_enquiries (
   preferred_location text,
   skills text,
   message text not null,
+  resume_path text,
   status text not null default 'New' check (status in ('New','In Review','Contacted','Shortlisted','Closed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.employee_enquiries add column if not exists resume_path text;
 
 create index if not exists job_posts_published_idx on public.job_posts (published, created_at desc);
 create index if not exists employee_enquiries_owner_created_idx on public.employee_enquiries (created_by, created_at desc);
@@ -68,6 +70,8 @@ drop policy if exists "Employees and admins read enquiries" on public.employee_e
 create policy "Employees and admins read enquiries" on public.employee_enquiries for select to authenticated using (created_by = auth.uid() or (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 drop policy if exists "Admins update enquiry status" on public.employee_enquiries;
 create policy "Admins update enquiry status" on public.employee_enquiries for update to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin') with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "Admins delete enquiries" on public.employee_enquiries;
+create policy "Admins delete enquiries" on public.employee_enquiries for delete to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 grant select on public.industries to anon, authenticated;
 grant insert, update on public.industries to authenticated;
@@ -75,6 +79,34 @@ grant select on public.job_posts to anon, authenticated;
 grant insert, update on public.job_posts to authenticated;
 grant select, insert on public.employee_enquiries to authenticated;
 grant update (status) on public.employee_enquiries to authenticated;
+grant delete on public.employee_enquiries to authenticated;
+
+-- Optional private resume storage: users can upload/read their own file;
+-- admins can read and delete resume files.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('resumes', 'resumes', false, 5242880, array['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+on conflict (id) do update set public = false, file_size_limit = 5242880, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Employees upload own resumes" on storage.objects;
+create policy "Employees upload own resumes" on storage.objects for insert to authenticated
+with check (bucket_id = 'resumes' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "Employees and admins read resumes" on storage.objects;
+create policy "Employees and admins read resumes" on storage.objects for select to authenticated
+using (bucket_id = 'resumes' and ((storage.foldername(name))[1] = auth.uid()::text or (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'));
+drop policy if exists "Admins delete resumes" on storage.objects;
+create policy "Admins delete resumes" on storage.objects for delete to authenticated
+using (bucket_id = 'resumes' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+-- Public job card images, writable only by admins.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('job-images', 'job-images', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = true, file_size_limit = 5242880, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "Admins upload job images" on storage.objects;
+create policy "Admins upload job images" on storage.objects for insert to authenticated
+with check (bucket_id = 'job-images' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "Admins delete job images" on storage.objects;
+create policy "Admins delete job images" on storage.objects for delete to authenticated
+using (bucket_id = 'job-images' and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 insert into public.industries (name) values
   ('Manufacturing'), ('Automotive'), ('Engineering'), ('Construction'),

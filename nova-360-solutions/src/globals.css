@@ -1239,7 +1239,7 @@ img {
   display: flex;
   gap: 24px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding: 8px 2px 16px;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -1256,6 +1256,7 @@ img {
 
 .opening-track .opening-card {
   flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
   scroll-snap-align: start;
 }
 
@@ -1297,7 +1298,8 @@ img {
 }
 
 .opening-card {
-  height: 100%;
+  min-height: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1330,7 +1332,8 @@ img {
 .opening-card h3 {
   font-size: 1.18rem;
   min-height: 2.8em;
-  margin: 0
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .opening-salary {
@@ -1412,8 +1415,28 @@ img {
     gap: 8px
   }
 
+  .opening-track {
+    margin-right: -12px;
+    padding-right: 12px;
+    scroll-padding-left: 2px;
+  }
   .opening-track .opening-card {
-    flex-basis: min(84vw, 330px)
+    flex-basis: min(calc(100vw - 48px), 360px);
+    padding: 14px;
+  }
+  .opening-card h3 {
+    min-height: 0;
+  }
+  .opening-salary {
+    font-size: clamp(1.05rem, 5vw, 1.25rem);
+    overflow-wrap: anywhere;
+  }
+  .opening-controls {
+    margin-top: 14px;
+  }
+  .opening-nav {
+    width: 42px;
+    height: 42px;
   }
 }
 

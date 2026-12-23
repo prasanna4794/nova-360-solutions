@@ -4,7 +4,7 @@ export default function Services() {
   return (
     <section id="services" className="section alt">
       <Container>
-        <div className="head reveal"><h2>Workforce solutions for every level</h2><p className="muted">Sixteen service lines covering general labour, operators, engineers, IT and office teams.</p></div>
+        <div className="head reveal"><h2>Workforce solutions for every level</h2><p className="muted">Seventeen service lines covering general labour, operators, engineers, technology and office teams.</p></div>
         <Row className="g-3">
           {SERVICES.map(([ic, t, d]) => (
             <Col key={t} sm={6} lg={3} className="reveal">
