@@ -1433,6 +1433,23 @@ img {
   }
 }
 
+/* Auth and admin controls */
+.password-field { position: relative; }
+.password-field .form-control { padding-right: 3.1rem; }
+.password-toggle { position: absolute; inset: 0 0 0 auto; width: 48px; border: 0; background: transparent; color: var(--muted); border-radius: 0 10px 10px 0; }
+.password-toggle:hover, .password-toggle:focus-visible { color: var(--text); }
+.password-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
+.opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.danger-link { color: #ff7676; }
+.danger-link:hover { color: #ffaaaa; }
+@media(max-width:575px) {
+  .portal-page .container { padding-left: 16px; padding-right: 16px; }
+  .portal-card { padding: 20px; }
+  .portal-actions { align-items: flex-start; gap: 12px; flex-direction: column; }
+  .job-editor-grid { gap: 14px; }
+  .opening-actions { min-width: 150px; }
+}
+
 /* floating buttons */
 .fab {
   position: fixed;
