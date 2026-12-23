@@ -9,9 +9,9 @@ export default function Hero() {
       <Container>
         <Row className="align-items-center g-5">
           <Col lg={7} className="hero-copy">
-            <p className="pill"><span className="dot" /> Manpower supply · Staffing · Recruitment · Chennai</p>
+            <p className="pill"><span className="dot" /> Manpower · Staffing · Recruitment · Technology &amp; IT Services · Chennai</p>
             <h1>Building Stronger Businesses Through <span className="grad">Smarter Workforce Solutions</span></h1>
-            <p className="lead">Nova 360 Solutions delivers reliable manpower supply, recruitment, and workforce management solutions to help businesses grow with the right people.</p>
+            <p className="lead">Nova 360 Solutions supports business growth with dependable manpower and recruitment, plus end-to-end hardware solutions, software implementation, and IT infrastructure support.</p>
             <div className="d-flex flex-wrap gap-3">
               <a href="#services" onClick={e => go(e, 'services')} className="btn btn-nova">Explore Our Services</a>
               <a href="#enquiry" onClick={e => go(e, 'enquiry')} className="btn btn-nova-orange">Hire Manpower</a>

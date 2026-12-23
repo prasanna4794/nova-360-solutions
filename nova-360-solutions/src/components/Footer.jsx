@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <Container>
         <Row className="g-4">
-          <Col lg={4}><Logo /><p className="muted mt-3">Manpower supply, staffing, recruitment and workforce solutions from Adyar, Chennai.</p></Col>
+          <Col lg={4}><Logo /><p className="muted mt-3">Manpower supply, staffing, recruitment, and Technology &amp; IT Services from Adyar, Chennai.</p></Col>
           <Col xs={6} lg={2}><h4>Quick Links</h4><ul>{NAV.map(([id, l]) => <li key={id}><a href={`#${id}`} onClick={e => go(e, id)}>{l}</a></li>)}</ul></Col>
           <Col xs={6} lg={3}><h4>Services</h4><ul>{['Skilled Manpower','Factory & Industrial','Contract Staffing','Permanent Recruitment'].map(s => <li key={s}><a href="#services" onClick={e => go(e, 'services')}>{s}</a></li>)}</ul></Col>
           <Col lg={3}><h4>Get in Touch</h4><ul>
