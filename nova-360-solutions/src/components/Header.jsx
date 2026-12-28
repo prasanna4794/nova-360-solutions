@@ -16,8 +16,8 @@ export default function Header() {
           <Nav className="mx-auto">
             {NAV.map(([id, l]) => <Nav.Link key={id} href={`#${id}`} onClick={e => go(e, id)}>{l}</Nav.Link>)}
           </Nav>
-          <a href="#enquiry" onClick={e => go(e, 'enquiry')} className="btn btn-nova-outline">Employer Enquiry</a>
-          <a href="/employee" className="btn btn-nova-ghost ms-lg-2">Employee Portal</a>
+          <a href="#enquiry" onClick={e => go(e, 'enquiry')} className="btn btn-nova-outline">Employee Enquiry</a>
+          {/* <a href="/employee" className="btn btn-nova-ghost ms-lg-2">Employee Portal</a> */}
         </Navbar.Collapse>
       </Container>
     </Navbar>

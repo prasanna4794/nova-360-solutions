@@ -12,23 +12,24 @@ export const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(CO.a
 export const NAV = [['home','Home'],['about','About Us'],['services','Services'],['openings','Openings'],['industries','Industries'],['why','Why Choose Us'],['contact','Contact']];
 
 export const SERVICES = [
- ['fa-people-group','General Manpower Supply','Dependable workforce for everyday operational needs across your sites.'],
+  ['fa-computer','Technology & IT Services','End-to-end hardware solutions, software implementation, and IT infrastructure support.'],
+  ['fa-people-group','General Manpower Supply','Dependable workforce for everyday operational needs across your sites.'],
+  ['fa-industry','Factory and Industrial Manpower','Shop-floor manpower for plants, units and industrial facilities.'],
  ['fa-user-gear','Skilled Manpower Supply','Trained, experienced technicians and tradespeople for specialised roles.'],
  ['fa-helmet-safety','Unskilled Manpower Supply','Reliable helpers and labour support for general tasks.'],
  ['fa-screwdriver-wrench','Semi-Skilled Workers','Workers with hands-on experience for assisted technical tasks.'],
- ['fa-industry','Factory and Industrial Manpower','Shop-floor manpower for plants, units and industrial facilities.'],
+ ['fa-wrench','Mechanical Engineers','Engineers for maintenance, production and mechanical projects.'],
+ ['fa-laptop-code','IT and Technical Staffing','Developers, testers, support engineers and technical professionals.'],
  ['fa-gears','Production Operators','Operators who keep your production lines running to schedule.'],
  ['fa-microchip','Machine Operators','Personnel for CNC, lathe, press and other machine operations.'],
  ['fa-bolt','Electrical Engineers','Qualified engineers for installation, maintenance and projects.'],
- ['fa-wrench','Mechanical Engineers','Engineers for maintenance, production and mechanical projects.'],
- ['fa-laptop-code','IT and Technical Staffing','Developers, testers, support engineers and technical professionals.'],
- ['fa-computer','Technology & IT Services','End-to-end hardware solutions, software implementation, and IT infrastructure support.'],
+  ['fa-shield-halved','Security and Housekeeping Staff','Security personnel and housekeeping teams for your premises.'],
+ ['fa-briefcase','Office and Administrative Staff','Front office, data entry, admin and back office staff.'],
+ ['fa-headset','Workforce Support Services','Coordination that keeps your deployed workforce on track.'],
  ['fa-file-signature','Contract Staffing','Flexible, fixed-term teams for project and seasonal demand.'],
  ['fa-user-check','Permanent Recruitment','End-to-end hiring support for long-term positions.'],
  ['fa-warehouse','Warehouse and Logistics Manpower','Pickers, packers, loaders and inventory staff.'],
- ['fa-shield-halved','Security and Housekeeping Staff','Security personnel and housekeeping teams for your premises.'],
- ['fa-briefcase','Office and Administrative Staff','Front office, data entry, admin and back office staff.'],
- ['fa-headset','Workforce Support Services','Coordination that keeps your deployed workforce on track.'],
+
 ];
 export const CATEGORIES = [
  ['Skilled Workers','Experienced tradespeople such as welders, fitters and electricians.'],
