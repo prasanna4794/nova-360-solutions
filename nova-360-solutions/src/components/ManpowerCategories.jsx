@@ -9,7 +9,7 @@ export default function ManpowerCategories() {
             <div className="sticky-side reveal">
               <h2>Find the Right Workforce for Every Requirement</h2>
               <p className="muted">Tell us the role — we'll source candidates who match the skills and experience you need.</p>
-              <a href="#enquiry" className="btn btn-nova-orange" onClick={e => { e.preventDefault(); document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' }); }}>Request Manpower</a>
+              <a href="#workforce-cta" className="btn btn-nova-orange" onClick={e => { e.preventDefault(); document.getElementById('workforce-cta')?.scrollIntoView({ behavior: 'smooth' }); }}>Request Manpower</a>
             </div>
           </Col>
           <Col lg={8}>

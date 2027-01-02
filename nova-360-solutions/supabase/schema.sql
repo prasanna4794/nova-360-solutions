@@ -77,6 +77,7 @@ grant select on public.industries to anon, authenticated;
 grant insert, update on public.industries to authenticated;
 grant select on public.job_posts to anon, authenticated;
 grant insert, update on public.job_posts to authenticated;
+grant delete on public.job_posts to authenticated;
 grant select, insert on public.employee_enquiries to authenticated;
 grant update (status) on public.employee_enquiries to authenticated;
 grant delete on public.employee_enquiries to authenticated;

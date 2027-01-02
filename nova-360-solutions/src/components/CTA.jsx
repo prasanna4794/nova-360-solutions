@@ -2,7 +2,7 @@ import { Container } from 'react-bootstrap';
 import { waLink } from '../data';
 export default function CTA() {
   return (
-    <section className="section cta-section">
+    <section id="workforce-cta" className="section cta-section">
       <Container>
         <div className="cta reveal">
           <h2>Let's Build Your Workforce Together</h2>
