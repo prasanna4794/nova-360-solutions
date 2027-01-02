@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Container, Form } from 'react-bootstrap';
 import { configured, db, deleteResume, getSession, resumeLink, signIn, signOut, signUp, uploadJobImage } from '../lib/supabase';
+import Logo from './Logo';
 
 function AuthBox({ onChange, admin = false }) {
   const [mode,setMode]=useState('in'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[showPassword,setShowPassword]=useState(false),[name,setName]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
@@ -69,7 +70,7 @@ export default function Portal({admin=false}) {
   const isAdmin=session?.user?.app_metadata?.role==='admin';
   const activeEnquiries=rows.filter(row=>row.status!=='Closed').length;
   const newEnquiries=rows.filter(row=>row.status==='New').length;
-  return <main className={`portal-page ${admin?'admin-portal':''}`}><Container><a className="portal-back" href="/">← Nova 360 Solutions</a><div className="portal-heading"><span className="eyebrow">{admin?'ADMINISTRATOR LOGIN':'EMPLOYEE PORTAL'}</span><h1>{admin&&!session?'Admin sign in':admin?'Manage openings & enquiries':'Track your enquiries'}</h1></div>
+  return <main className={`portal-page ${admin?'admin-portal':''}`}><Container><a className="portal-back" href="/" aria-label="Back to Nova 360 Solutions home"><span aria-hidden="true">←</span><Logo /></a><div className="portal-heading"><span className="eyebrow">{admin?'ADMINISTRATOR LOGIN':'EMPLOYEE PORTAL'}</span><h1>{admin&&!session?'Admin sign in':admin?'Manage openings & enquiries':'Track your enquiries'}</h1></div>
     {!configured&&<p className="ferr" role="alert">Backend setup required. Follow the Supabase setup in README.md.</p>}
       {!session?<AuthBox admin={admin} onChange={()=>setSession(getSession())}/>:admin&&!isAdmin?<div className="portal-card"><h2>Admin access required</h2><p>This account is not an administrator. Assign the admin role in Supabase, then sign in again.</p><button className="btn btn-nova-ghost" onClick={()=>signOut().then(()=>setSession(null))}>Sign out</button></div>:<>
       <section className="portal-welcome"><div className="portal-welcome-icon"><i className={`fa-solid ${admin?'fa-shield-halved':'fa-user'}`} aria-hidden="true" /></div><div className="portal-welcome-copy"><span>{admin?'ADMIN WORKSPACE':'EMPLOYEE ACCOUNT'}</span><h2>{admin?'Welcome to your admin workspace':'Welcome back'}</h2><p>{admin?'Manage job openings, review incoming enquiries, and update their progress.':'View your submitted enquiries and follow their latest status.'}</p><small>{session.user.email}</small></div><div className="portal-welcome-actions"><button className="btn btn-nova-ghost" disabled={busy} onClick={load}><i className="fa-solid fa-rotate" /> Refresh</button><button className="btn btn-nova-ghost" onClick={()=>signOut().then(()=>{setSession(null);setRows([]);})}>Sign out</button></div></section>
