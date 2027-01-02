@@ -1,15 +1,15 @@
 :root {
-  --ink: #07101e;
-  --panel: #0d1a2c;
-  --panel2: #12243a;
-  --line: rgba(158, 193, 231, .2);
-  --royal: #168bff;
-  --orange: #ed3345;
-  --brand-red: #ed3345;
-  --silver: #dce8f5;
-  --teal: #66d7f4;
-  --text: #eef5ff;
-  --muted: #a8bdd5;
+  --ink: #eaf4ff;
+  --panel: #ffffff;
+  --panel2: #f3f8ff;
+  --line: rgba(36, 81, 133, .16);
+  --royal: #126bd6;
+  --orange: #c92739;
+  --brand-red: #c92739;
+  --silver: #647b96;
+  --teal: #087da7;
+  --text: #172b43;
+  --muted: #536b86;
   --r: 18px;
   --nav-h: 72px;
 }
@@ -1665,4 +1665,107 @@ textarea:disabled::placeholder {
     opacity: 1;
     transform: none
   }
+}
+
+/* N360S light brand system */
+body { background: var(--ink); color: var(--text); }
+h1,h2,h3,h4 { color: #142b46; }
+.section.alt { background: linear-gradient(180deg, #f8fbff, #e6f1ff); border-color: rgba(18,107,214,.12); }
+.site-nav { background: rgba(235,245,255,.94); border-bottom-color: rgba(36,81,133,.13); box-shadow: 0 8px 24px rgba(35,74,118,.08); }
+.site-nav.scrolled,.site-nav .navbar-collapse.show { background: rgba(235,245,255,.96); }
+.site-nav .nav-link { color: #425a75; }
+.site-nav .nav-link:hover,.navbar-nav .nav-link.active,.navbar-nav .nav-link.show { color: #142b46; }
+.navbar-toggler { color: #142b46; }
+.logo-image { display: block; width: 52px; height: 52px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 14px rgba(23,61,105,.18); }
+.portal-back .logo-image { width: 46px; height: 46px; }
+.hero { background: radial-gradient(850px 500px at 82% 8%, rgba(18,107,214,.14), transparent 62%), radial-gradient(550px 370px at 0 95%, rgba(201,39,57,.08), transparent 65%), linear-gradient(180deg,#f4f9ff,#e8f3ff); }
+.hero h1,.head h2,.portal-heading h1 { color: #142b46; }
+.hero .lead,.trust,.pill { color: #536b86; }
+.pill { background: rgba(255,255,255,.78); }
+.grid-bg { opacity: .24; }
+.orbit .ring { border-color: rgba(18,107,214,.3); }
+.sat>span { background: #fff; box-shadow: 0 8px 28px rgba(22,57,95,.11); }
+.sat em { color: #263d57; }
+.about-visual,.card-n,.row-card,.cat,.ind,.faq .accordion-item,.opening-card { background: #fff; box-shadow: 0 12px 32px rgba(29,65,105,.07); }
+.card-n:hover,.cat:hover { background: #f4f9ff; }
+.about-visual::before { background: radial-gradient(circle at 30% 30%,rgba(18,107,214,.12),transparent 58%); }
+.enquiry,.portal-card,.portal-welcome { background: linear-gradient(145deg,#fff,#f5f9ff); box-shadow: 0 18px 48px rgba(29,65,105,.09); }
+.form-control,.form-select,.portal-select,.industry-add .form-control { background-color: #fff; color: #172b43; border-color: #c8d8eb; }
+.form-control:focus,.form-select:focus { background-color: #fff; color: #172b43; }
+.form-control::placeholder,.industry-add .form-control::placeholder,input::placeholder,textarea::placeholder { color: #71849d; }
+.form-control:disabled::placeholder,input:disabled::placeholder,textarea:disabled::placeholder { color: #8999ad; }
+.form-select option { color: #172b43; background: #fff; }
+.industry-picker-menu { background: #fff; border-color: #c6d8ec; box-shadow: 0 18px 42px rgba(29,65,105,.2); scrollbar-color: #7898bf #e8f1fb; }
+.industry-picker-menu::-webkit-scrollbar-track { background: #e8f1fb; }
+.industry-picker-menu::-webkit-scrollbar-thumb { background: #7898bf; border-color: #e8f1fb; }
+.industry-picker-menu::-webkit-scrollbar-thumb:hover { background: #126bd6; }
+.industry-picker-option { color: #263d57; }
+.industry-picker-option:hover,.industry-picker-option.active { background: #e8f2ff; color: #123c70; }
+.industry-picker-option.selected { color: #fff; background: #126bd6; }
+.resume-help { color: #425d7a; }
+.faq .accordion-button { color: #213b57; }
+.faq .accordion-button::after { filter: none; }
+.faq .accordion-body { color: #536b86; }
+.cta { background: radial-gradient(460px 230px at 88% 0,rgba(201,39,57,.22),transparent 65%),linear-gradient(135deg,#0e4f9a,#1684ed 62%,#174675); box-shadow: 0 18px 42px rgba(18,86,157,.18); }
+.cta h2 { color: #fff; }
+.cta p { color: #e5f1ff; }
+.footer { background: #dcecff; }
+.footer h4 { color: #142b46; }
+.footer .logo { color: #142b46; }
+.footer ul a { color: #536b86; }
+.footer .copy { color: #536b86; }
+.portal-page { background: radial-gradient(900px 500px at 85% 0,rgba(18,107,214,.12),transparent 60%),linear-gradient(180deg,#edf6ff,#e4f0ff); }
+.admin-portal { background: radial-gradient(850px 500px at 88% 0,rgba(201,39,57,.1),transparent 60%),linear-gradient(180deg,#fff3f4,#edf5ff); }
+.portal-back,.portal-link { color: #1264c4; }
+.portal-back:hover,.portal-link:hover { color: #c92739; }
+.portal-heading .eyebrow,.portal-welcome-copy>span { color: #1264c4; }
+.admin-portal .portal-heading .eyebrow,.admin-portal .portal-welcome-copy>span { color: #c92739; }
+.portal-welcome { background: radial-gradient(500px 180px at 0 0,rgba(18,107,214,.1),transparent 75%),#fff; }
+.admin-portal .portal-welcome { background: radial-gradient(500px 180px at 0 0,rgba(201,39,57,.09),transparent 75%),#fff; }
+.portal-welcome-icon { color: #fff; }
+.admin-portal .portal-welcome-icon { color: #fff; }
+.portal-stats article { background: #fff; box-shadow: 0 10px 28px rgba(29,65,105,.07); }
+.portal-stat-icon { color: #126bd6; background: #e8f2ff; }
+.portal-stat-icon.portal-stat-teal { color: #087da7; background: #e4f7fc; }
+.portal-table { color: #172b43; }
+.portal-table tbody tr:hover { background: #f0f6ff; }
+.portal-table th,.portal-table small,.industry-list small { color: #607792; }
+.admin-portal .portal-card { border-color: rgba(201,39,57,.18); }
+.status-pill { background: #e5f7fc; color: #086f91; }
+.opening-track .opening-card { box-shadow: 0 12px 32px rgba(29,65,105,.09); }
+.opening-image { background: #e5effb; }
+.btn-nova-orange { color: #fff; }
+.btn-nova-orange:hover { color: #fff; }
+.btn-nova-outline:hover { color: #fff; }
+.logo { color: #142b46; }
+.badge-card {
+  color: #17324f;
+  background: linear-gradient(145deg,#fff,#dcecff);
+  border: 1px solid rgba(18,107,214,.24);
+  box-shadow: 0 18px 40px rgba(18,79,145,.2), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.badge-card b { color: #c92739; }
+.badge-card small { color: #536b86; }
+.about-visual { background: linear-gradient(145deg,#fff,#e8f3ff); }
+.site-nav { background: linear-gradient(90deg,rgba(224,240,255,.98),rgba(247,251,255,.98) 48%,rgba(224,240,255,.98)); }
+.site-nav.scrolled,.site-nav .navbar-collapse.show { background: rgba(235,245,255,.98); }
+.portal-page { background: radial-gradient(700px 420px at 90% 0,rgba(18,107,214,.15),transparent 62%),linear-gradient(145deg,#e4f1ff,#f7fbff 52%,#e4f1ff); }
+.admin-portal { background: radial-gradient(700px 420px at 90% 0,rgba(201,39,57,.12),transparent 62%),linear-gradient(145deg,#fff0f1,#f7fbff 54%,#e6f1ff); }
+.portal-card,.portal-welcome,.portal-stats article { border-color: rgba(47,91,143,.16); }
+.admin-portal .portal-card,.admin-portal .portal-welcome { border-color: rgba(201,39,57,.22); }
+.openings>.container>.note { max-width: 620px; margin: 22px auto 0; padding: 14px 18px; border: 1px solid rgba(18,107,214,.2); border-radius: 14px; background: #fff; color: #425d7a; box-shadow: 0 8px 24px rgba(29,65,105,.07); }
+.openings>.container>.note a { color: #0758b5; font-weight: 750; }
+.openings>.container>.note a:hover { color: #a91e31; text-decoration: underline; }
+.enquiry>.note { padding: 12px 16px; border: 1px solid rgba(18,107,214,.2); border-radius: 12px; background: #eaf4ff; color: #314d6b; }
+.enquiry>.note a { color: #0758b5; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+.cta .btn-light-n { background: #fff; color: #123d68; border: 1px solid rgba(255,255,255,.75); }
+.cta .btn-light-n:hover { background: #eaf4ff; color: #092b50; }
+.top-fab { background: #126bd6; border-color: #126bd6; color: #fff; box-shadow: 0 10px 26px rgba(18,107,214,.28); }
+.top-fab:hover { background: #0d56af; border-color: #0d56af; color: #fff; }
+@media(max-width:575px) {
+  .logo-image { width: 46px; height: 46px; }
+  .openings>.container>.note { margin-inline: 2px; padding: 13px 14px; text-align: left; }
+  .enquiry>.note { text-align: left; }
+  .portal-heading { margin-top: 34px; }
+  .top-fab { right: max(12px,env(safe-area-inset-right)); }
 }
