@@ -1,4 +1,8 @@
 -- Enable deletes for authenticated administrators only.
+-- Keep older employee enquiry tables compatible with the optional resume flow.
+alter table public.employee_enquiries
+  add column if not exists resume_path text;
+
 grant delete on table public.job_posts to authenticated;
 grant delete on table public.employee_enquiries to authenticated;
 
