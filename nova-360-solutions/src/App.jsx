@@ -16,6 +16,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import BackToTop from './components/BackToTop';
 import Portal from './components/Portal';
 import Openings from './components/Openings';
+import ProjectsContacts from './components/ProjectsContacts';
 export default function App() {
   useReveal();
   if (['/account','/admin','/employee'].includes(window.location.pathname)) return <Portal admin={window.location.pathname === '/admin'} />;
@@ -23,7 +24,7 @@ export default function App() {
     <a href="#main" className="skip">Skip to content</a>
     <Header />
     <main id="main">
-      <Hero /><About /><Services /><Openings /><ManpowerCategories /><Industries />
+      <Hero /><About /><Services /><ProjectsContacts /><Openings /><ManpowerCategories /><Industries />
       <WhyChooseUs /><Process /><EmployerEnquiry /><FAQ /><CTA /><Contact />
     </main>
     <Footer /><WhatsAppButton /><BackToTop />

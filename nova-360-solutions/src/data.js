@@ -9,7 +9,7 @@ export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encode
 
 export const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(CO.address)}&output=embed`;
 
-export const NAV = [['home','Home'],['about','About Us'],['services','Services'],['openings','Openings'],['industries','Industries'],['why','Why Choose Us'],['contact','Contact']];
+export const NAV = [['home','Home'],['about','About Us'],['services','Services'],['projects','Projects'],['openings','Openings'],['industries','Industries'],['why','Why Choose Us'],['contact','Contact']];
 
 export const SERVICES = [
   ['fa-computer','Technology & IT Services','End-to-end hardware solutions, software implementation, and IT infrastructure support.'],
